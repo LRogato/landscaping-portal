@@ -1,7 +1,8 @@
 const jwt    = require('jsonwebtoken');
 const { getUser } = require('../store');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) throw new Error('JWT_SECRET environment variable is not set');
 
 function authenticate(req, res, next) {
   const header = req.headers.authorization;

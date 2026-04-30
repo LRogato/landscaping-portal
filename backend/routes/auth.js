@@ -5,7 +5,8 @@ const { getUserByEmail, getUserRaw, updateUser } = require('../store');
 const { authenticate } = require('../middleware/auth');
 
 const router     = express.Router();
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) throw new Error('JWT_SECRET environment variable is not set');
 
 router.post('/login', (req, res) => {
   const { email, password } = req.body;
